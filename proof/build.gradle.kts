@@ -14,6 +14,7 @@ dependencies {
 tasks.test {
     useJUnitPlatform { excludeTags("race-proof") }
     jvmArgs("-XX:+EnableDynamicAgentLoading")
+    testLogging { events("passed", "failed", "skipped") }
 }
 
 tasks.register<Test>("raceProof") {

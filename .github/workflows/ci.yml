@@ -15,3 +15,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Сборка и тесты
         run: bash ./gradlew build
+      - name: Демонстрация импорта (обычный и прерванный запуск)
+        run: bash ./gradlew :fixed:run --quiet --console=plain
