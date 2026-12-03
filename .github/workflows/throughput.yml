@@ -1,6 +1,9 @@
 name: throughput
 on:
   workflow_dispatch:
+  push:
+    branches: [solution]
+    paths: ['proof/src/test/kotlin/lab/proof/ThroughputTest.kt', 'proof/src/test/kotlin/lab/proof/BenchmarkInput.kt', 'given/**', 'fixed/**', '.github/workflows/throughput.yml']
 
 jobs:
   measure:
