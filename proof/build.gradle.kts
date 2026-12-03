@@ -12,7 +12,7 @@ dependencies {
 }
 
 tasks.test {
-    useJUnitPlatform { excludeTags("race-proof") }
+    useJUnitPlatform { excludeTags("race-proof", "throughput") }
     jvmArgs("-XX:+EnableDynamicAgentLoading")
 }
 
@@ -24,6 +24,17 @@ tasks.register<Test>("raceProof") {
     useJUnitPlatform { includeTags("race-proof") }
     jvmArgs("-XX:+EnableDynamicAgentLoading")
     systemProperty("kfd.target", providers.gradleProperty("kfd.target").getOrElse("given"))
+    testLogging { showStandardStreams = true }
+    outputs.upToDateWhen { false }
+}
+
+tasks.register<Test>("throughput") {
+    group = "verification"
+    description = "Measure given/ and fixed/ throughput on the prepared in-memory input"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnitPlatform { includeTags("throughput") }
+    maxHeapSize = "2g"
     testLogging { showStandardStreams = true }
     outputs.upToDateWhen { false }
 }

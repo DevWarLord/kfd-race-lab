@@ -1,0 +1,27 @@
+name: throughput
+on:
+  workflow_dispatch:
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Условия запуска
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)|Thread|Core'
+          nproc
+          uname -a
+          uptime
+      - name: Замер
+        run: bash ./gradlew :proof:throughput --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: throughput-results
+          path: proof/build/throughput/results.txt
